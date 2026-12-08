@@ -1,0 +1,16 @@
+name: Keep sign-in database awake
+# Supabase pauses free projects after about a week without activity.
+# This pings the database twice a week (Mon and Thu) so sign-ins never fail.
+on:
+  schedule:
+    - cron: "23 14 * * 1,4"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS -X POST "https://bunxeekomnaunviodizg.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_eV-1HeQNoYc1TR3IPvR2hw_A8QtMGEr" \
+            -H "Content-Type: application/json" -d '{}'

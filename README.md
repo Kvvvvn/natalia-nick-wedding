@@ -6,8 +6,14 @@ Guests enter their email and the event password from the save the date.
 Everything past the sign-in screen is locked with that password, so nothing
 in this repo shows the wedding details, the password or anyone's contact info.
 
-Each sign-in attempt (email, and the password that was typed) is recorded in the
-Wix form **Guest sign-ins**: Wix dashboard > Forms > Guest sign-ins > Submissions.
+Each sign-in attempt (email, the password that was typed, and whether it was right)
+is recorded in the Supabase project **natalia-nick-wedding**, table `sign_ins`.
+The view `guest_summary` lists each guest who got in with their first and last visit.
+The key in the page can only add sign-ins; it can never read them.
+
+Photos live in that project's public storage bucket `site`.
+`.github/workflows/keep-db-awake.yml` pings the database twice a week so the free
+project never pauses.
 
 ## Files
 
