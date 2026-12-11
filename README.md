@@ -30,3 +30,18 @@ PASSWORD=<event password> node tools/build.mjs           # rebuild index.html an
 ```
 
 `src/` is never committed.
+
+## RSVPs
+
+Guests RSVP right on the site (step by step, same flow as the Kevin & Nat site). Answers go to the `rsvps` table in Supabase, one row per email.
+
+- Questions: name, email, accept/decline, +1 name, number of kids, yacht day (day 2) and whether they're OK paying $100 per person, dietary needs, a song, a note.
+- Right after sending, a guest can change their answers in the same visit.
+- Coming back later with the same email, they get a 6 digit code by email to unlock and change their RSVP. This needs the SMTP settings below.
+- The page can add or change RSVPs but can never read the list. See it in the Supabase dashboard: Table Editor → `rsvps`, or the `rsvp_totals` view for headcounts (yes, no, adults, kids, yacht day).
+
+### Email codes (one time setup)
+
+1. Make a Gmail for the wedding, turn on 2-Step Verification, then create an App Password.
+2. Supabase dashboard → project natalia-nick-wedding → Authentication → SMTP Settings: host `smtp.gmail.com`, port `465`, username = the Gmail, password = the app password, sender name `Natalia & Nick`.
+3. Authentication → Email Templates: in both **Magic Link** and **Confirm signup**, put the code in the email with `{{ .Token }}`, and save each one.

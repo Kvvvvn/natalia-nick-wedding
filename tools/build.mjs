@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { webcrypto as crypto } from "node:crypto";
 
 const ITERATIONS = 300000;
-const SRC = ["shell.html", "gate.js", "site.html", "site.js", "stay-map.js"];
+const SRC = ["shell.html", "gate.js", "site.html", "site.js", "stay-map.js", "rsvp.js"];
 
 const pw = (process.env.PASSWORD || "").trim().toLowerCase(); // not case sensitive, same as the page
 if (!pw) { console.error("Set PASSWORD to the event password."); process.exit(1); }
@@ -42,7 +42,7 @@ if (process.argv[2] === "restore") {
   console.log("Restored src/:", Object.keys(files).join(", "));
 } else {
   const src = Object.fromEntries(SRC.map((n) => [n, readFileSync("src/" + n, "utf8")]));
-  const payload = await lock({ html: src["site.html"], scripts: [src["site.js"], src["stay-map.js"]] });
+  const payload = await lock({ html: src["site.html"], scripts: [src["site.js"], src["stay-map.js"], src["rsvp.js"]] });
   const page = src["shell.html"]
     .replace("{{PAYLOAD}}", () => JSON.stringify(payload))
     .replace("{{GATE_JS}}", () => src["gate.js"]);
